@@ -1,14 +1,19 @@
-import React from 'react'
-import { useState } from 'react'
+import React, { useState } from 'react'
+
+import "./Todo.css"
+
 
 const Todo = () => {
       const [ task, setTask ] = useState( [ "Update new task" ] )
       const [ newtask, setNewtask ] = useState("")
       const [ edit, setEdit ] = useState(-1);
+      const [search, setSearch] = useState("")
 
       function handleInputChange (event) {
                       setNewtask(event.target.value);
       }
+      function handleSearchChange(event) { 
+        setSearch(event.target.value);  }
 
       function addTask (){
 
@@ -47,29 +52,38 @@ const Todo = () => {
       }
 
 
+      const filteredTasks = task.filter(t => t.toLowerCase().    includes(search.toLowerCase())  
+    
+    );
+
   return (
     <div className='Todo-app' >
-        <h1>To-Do List</h1>
 
-        <div>
+        <div className='todo-main' >
+
+            <h1>Simple To-Do List</h1>
+           <div>  
+            <input className='input1'  type="text"  value={search} placeholder='Search tasks'onChange= {handleSearchChange}/> 
+           </div>
+        <div id='new-task-input' >
             <input
-             type="text" 
+             type="text"  className='input2' 
              value={newtask}
              placeholder='Add new task' 
              onChange={handleInputChange}/>
              <button 
-                     className='add-button'
+                className='add-button'
                      onClick={addTask} >
                 {edit !== -1 ? "update" : "Add" }
              </button>
         </div>
 
         <ol>
-          {task.map((task, index)=> 
-            <li key={index} >
+          {filteredTasks.map((task, index)=> 
+            <li className='list' key={index} >
               <span>{task}</span>
-              <button onClick={() => editTask(index)  }  >Edit</button>
-              <button onClick={()=> removeTask (index) } >
+              <button className='edit' onClick={() => editTask(index)  }  >Edit</button>
+              <button className='delete' onClick={()=> removeTask (index) } >
                 Delete
               </button>
               
@@ -77,7 +91,9 @@ const Todo = () => {
           )}
         </ol>
 
+        </div>
     </div>
+        
   )
 }
 

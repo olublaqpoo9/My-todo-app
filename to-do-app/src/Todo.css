@@ -1,0 +1,88 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html{
+    scroll-behavior: smooth;
+}
+.Todo-app{
+    width: 100vw;
+    height: 100vh;
+   /* background-color: blue; */
+    align-content: center;
+}
+.todo-main{
+    color: white;
+    width: 25%;
+    height: auto;
+    background-color: rgb(17, 18, 20);
+    align-content: center;
+    justify-items: center;
+    padding: 70px 30px 100px 30px;
+    margin: auto;
+    border-radius: 10px;
+}
+.todo-main h1{
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: rgb(223, 218, 218);
+}
+.input1{
+    outline: none;
+    border: none;
+    width: 400px;
+    height: 40px;
+    margin-bottom: 30px;
+    padding: 10px;
+    
+}
+#new-task-input{
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    text-align: center;
+   /* background-color: red; */
+}
+#new-task-input button{
+    width: 70px;
+    height: 30px;
+    background-color: rgb(255, 72, 0);
+    border: none;
+    color: white;
+}
+.input2{
+    outline: none;
+    border: none;
+    width: 300px;
+    margin-right: 10px;
+    height: 30px;
+    padding-left: 10px;
+    margin-bottom: 40px;
+}
+.list{
+    width: auto;
+    background-color: rgb(72, 73, 72);
+    padding: 10px 10px;
+    margin-bottom: 20px;
+    list-style: none;
+    border-radius: 5px;
+}
+span{
+    margin-right: 50px;
+}
+.edit{
+    width: 70px;
+    height: 30px;
+    background-color: rgb(9, 148, 20);
+    border: none;
+    color: white;
+    margin-right: 10px;
+}
+.delete{
+    width: 70px;
+    height: 30px;
+    background-color: rgb(255, 72, 0);
+    border: none;
+    color: white;
+}
